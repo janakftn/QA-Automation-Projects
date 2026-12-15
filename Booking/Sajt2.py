@@ -39,6 +39,30 @@ def test_input_cirilica():
     assert "Pretražite hotele u Beogradu" in driver.find_element(By.TAG_NAME, "h1").text
     time.sleep(3)
 
+
+def test_prazna_pretraga():
+    driver = load_booking('https://www.booking.com/index.sr.html?aid=304142&label=mkt123sc-aa8bebe8-b9d0-4bda-b072-99accfab8497')
+
+    time.sleep(5)
+    driver.find_element(By.CSS_SELECTOR, ".de576f5064.b46cd7aad7.ced67027e5.dda427e6b5.f3e59d528f.ca8e0b9533.aff43c6ce5.a9d40b8d51").click()
+
+    time.sleep(3)
+
+    assert 'Unesite destinaciju da biste počeli pretragu.' in driver.find_element(By.CLASS_NAME, "df445009d0").text
+
+def test_input_dve_reci():
+    driver = load_booking('https://www.booking.com/index.sr.html?aid=304142&label=mkt123sc-aa8bebe8-b9d0-4bda-b072-99accfab8497')
+
+    time.sleep(5)
+    driver.find_element(By.ID, "searchbox-horizontal-destination-input").send_keys("Novi Sad")
+    time.sleep(3)
+
+    driver.find_element(By.CSS_SELECTOR, ".de576f5064.b46cd7aad7.ced67027e5.dda427e6b5.f3e59d528f.ca8e0b9533.aff43c6ce5.a9d40b8d51").send_keys(Keys.ENTER)
+
+    time.sleep(5)
+
+    assert "Novi Sad" in driver.find_element(By.TAG_NAME, "h1").text
+
 def close_chrome(driver):
     driver.minimize_window()
     driver.quit()

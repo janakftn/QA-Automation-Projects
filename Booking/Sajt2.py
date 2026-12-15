@@ -17,12 +17,27 @@ def test_promena_jezika():
     time.sleep(2)
     driver.find_element(By.XPATH, "//span[text()='English (UK)']/..").click()
     time.sleep(3)
+    assert 'Find your next stay' in driver.find_element(By.XPATH, "//span[text()='Find your next stay']").text
 
+def test_input_latinica():
+    driver = load_booking('https://www.booking.com/index.sr.html?aid=304142&label=mkt123sc-aa8bebe8-b9d0-4bda-b072-99accfab8497')
 
+    time.sleep(5)
+    driver.find_element(By.ID, "searchbox-horizontal-destination-input").send_keys("Beograd")
+    driver.find_element(By.CSS_SELECTOR, ".de576f5064.b46cd7aad7.ced67027e5.dda427e6b5.f3e59d528f.ca8e0b9533.aff43c6ce5.a9d40b8d51").send_keys(Keys.ENTER)
 
+    assert "Pretražite hotele u Beogradu" in driver.find_element(By.TAG_NAME, "h1").text
+    time.sleep(3)
 
+def test_input_cirilica():
+    driver = load_booking('https://www.booking.com/index.sr.html?aid=304142&label=mkt123sc-aa8bebe8-b9d0-4bda-b072-99accfab8497')
 
+    time.sleep(5)
+    driver.find_element(By.ID, "searchbox-horizontal-destination-input").send_keys("Београд")
+    driver.find_element(By.CSS_SELECTOR, ".de576f5064.b46cd7aad7.ced67027e5.dda427e6b5.f3e59d528f.ca8e0b9533.aff43c6ce5.a9d40b8d51").send_keys(Keys.ENTER)
 
+    assert "Pretražite hotele u Beogradu" in driver.find_element(By.TAG_NAME, "h1").text
+    time.sleep(3)
 
 def close_chrome(driver):
     driver.minimize_window()

@@ -130,6 +130,36 @@ def test_celokupna_pretraga_i_izmena():
     assert driver.find_element(By.XPATH, "//span[text()='2 odrasla · 0 dece · 1 jedinica']").text
 
 
+def test_filteri():
+    driver = load_booking('https://www.booking.com/searchresults.sr.html?ss=beograd&checkin=2026-12-21&checkout=2026-12-26&group_adults=3&no_rooms=1&group_children=0')
+
+    time.sleep(7)
+
+    #hotel
+    driver.find_element(By.XPATH,"//div[@data-testid='filters-group-label-content' and text()='Hoteli']/ancestor::label").click()
+    time.sleep(2)
+
+    #apartman
+    driver.find_element(By.XPATH,"//div[@data-testid='filters-group-label-content' and text()='Apartmani']/ancestor::label").click()
+    time.sleep(3)
+
+    assert driver.find_element(By.CSS_SELECTOR, '[data-testid="filter-group:filter-group-ht_id"] div[aria-label="Primenjeno je 2 filtera"]').is_displayed()
+
+
+def test_sortiranje_po_najnizoj_ceni():
+    driver = load_booking('https://www.booking.com/searchresults.sr.html?ss=beograd&checkin=2026-12-21&checkout=2026-12-26&group_adults=3&no_rooms=1&group_children=0')
+    time.sleep(5)
+
+    # Otvaranje sortiranja
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="sorters-left-panel-toggle"]').click()
+    time.sleep(2)
+
+    # Sortiranje po najnižoj ceni
+    driver.find_element(By.CSS_SELECTOR, 'input[data-id="price"]').click()
+    time.sleep(3)
+
+    assert driver.find_element(By.CSS_SELECTOR, 'input[data-id="price"]').is_selected()
+
 
 def close_chrome(driver):
     driver.minimize_window()

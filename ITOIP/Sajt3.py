@@ -41,6 +41,33 @@ def test_meni():
     time.sleep(2)
 
     assert 'KURS SAJBER BEZBEDNOSTI · OSNOVNI (POČETNI + SREDNJI) NIVO' in driver.find_element(By.XPATH,'/html/body/div[2]/main/div/div[1]/div/div/main/section[1]/div/div[1]/div[1]').text
+    close_chrome(driver)
+
+
+def test_kontakt_do_instagrama():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(2)
+
+    driver.find_element(By.CSS_SELECTOR, '.font-bold.text-sm').click()
+    time.sleep(2)
+    driver.find_element(By.XPATH, '/html/body/div[2]/footer/div/div/div[3]/p/a[1]').click()
+    time.sleep(4)
+
+    assert len(driver.window_handles) == 2
+    driver.switch_to.window(driver.window_handles[1])
+    assert driver.current_url == "https://www.instagram.com/itoip.rs/"
+    close_chrome(driver)
+
+def test_prazna_prijava():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(2)
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.END)
+    time.sleep(2)
+    driver.find_element(By.CSS_SELECTOR, 'button[type="submit"]').click()
+    time.sleep(2)
+
+    assert 'Morate popuniti sva obavezna polja!' in driver.find_element(By.ID, 'itoip_form_error').text
 
 def close_chrome(driver):
     driver.minimize_window()

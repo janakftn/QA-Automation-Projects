@@ -161,6 +161,68 @@ def test_sortiranje_po_najnizoj_ceni():
     assert driver.find_element(By.CSS_SELECTOR, 'input[data-id="price"]').is_selected()
 
 
+def test_promena_broja_soba():
+    driver = load_booking('https://www.booking.com/index.sr.html?aid=304142&label=mkt123sc-aa8bebe8-b9d0-4bda-b072-99accfab8497')
+
+    time.sleep(5)
+
+    # Otvaranje broja gostiju i soba
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="occupancy-config"]').click()
+    time.sleep(2)
+
+    # Povećanje broja soba na 2
+    driver.find_element(By.XPATH, "//input[@id='no_rooms']/following-sibling::button[2]").click()
+    time.sleep(1)
+
+    # Unos destinacije
+    driver.find_element(By.ID, "searchbox-horizontal-destination-input").send_keys("Beograd")
+    time.sleep(2)
+
+    driver.find_element(By.CSS_SELECTOR, ".de576f5064.b46cd7aad7.ced67027e5.dda427e6b5.f3e59d528f.ca8e0b9533.aff43c6ce5.a9d40b8d51").send_keys(Keys.ENTER)
+    time.sleep(2)
+
+    assert "2 jedinice" in driver.find_element(By.CSS_SELECTOR, '[data-testid="occupancy-config"]').text
+
+def test_uklanjanje_filtera():
+    driver = load_booking('https://www.booking.com/searchresults.sr.html?ss=beograd&checkin=2026-12-21&checkout=2026-12-26&group_adults=3&no_rooms=1&group_children=0')
+
+    time.sleep(7)
+
+    # hotel
+    driver.find_element(By.XPATH,"//div[@data-testid='filters-group-label-content' and text()='Hoteli']/ancestor::label").click()
+    time.sleep(2)
+
+    # apartman
+    driver.find_element(By.XPATH,"//div[@data-testid='filters-group-label-content' and text()='Apartmani']/ancestor::label").click()
+    time.sleep(3)
+
+    driver.find_element(By.XPATH,"//div[@data-testid='filters-group-label-content' and text()='Hoteli']/ancestor::label").click()
+    time.sleep(2)
+
+    assert driver.find_element(By.CSS_SELECTOR,'button[data-testid="filter:ht_id=201"][aria-label="Uklonite filter Apartmani"]').is_displayed()
+
+
+def test_otvaranje_detalja_smestaja():
+    driver = load_booking('https://www.booking.com/searchresults.sr.html?ss=beograd&checkin=2026-12-21&checkout=2026-12-26&group_adults=3&no_rooms=1&group_children=0')
+
+    time.sleep(7)
+
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="property-card"] a[data-testid="title-link"]').click()
+    time.sleep(5)
+
+    assert len(driver.window_handles) > 1
+
+
+def test_otvaranje_mape():
+    driver = load_booking('https://www.booking.com/searchresults.sr.html?ss=beograd&checkin=2026-12-21&checkout=2026-12-26&group_adults=3&no_rooms=1&group_children=0')
+
+    time.sleep(7)
+
+    driver.find_element(By.XPATH, "//*[contains(text(), 'Prikaži na mapi')]").click()
+    time.sleep(3)
+
+    assert "map" in driver.current_url.lower() or len(driver.window_handles) > 1
+
 def close_chrome(driver):
     driver.minimize_window()
     driver.quit()

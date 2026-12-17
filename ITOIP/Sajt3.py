@@ -68,6 +68,29 @@ def test_prazna_prijava():
     time.sleep(2)
 
     assert 'Morate popuniti sva obavezna polja!' in driver.find_element(By.ID, 'itoip_form_error').text
+    close_chrome(driver)
+
+
+def test_neispravna_prijava():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(2)
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.TAB * 90)
+    time.sleep(3)
+
+    driver.find_element(By.ID ,'fullname').send_keys("Jk")
+    driver.find_element(By.ID, 'phone').send_keys("123456789")
+    driver.find_element(By.ID, 'email').send_keys("janak@")
+    driver.find_element(By.ID, 'message').send_keys("xyz123")
+    time.sleep(2)
+    driver.find_element(By.CSS_SELECTOR, 'button[type="submit"]').click()
+    time.sleep(2)
+
+    assert 'Unesite ispravnu imejl adresu.' in driver.find_element(By.ID, 'itoip_form_error').text
+    close_chrome(driver)
+
+
+
 
 def close_chrome(driver):
     driver.minimize_window()

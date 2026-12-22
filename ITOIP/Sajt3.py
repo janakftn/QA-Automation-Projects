@@ -142,6 +142,121 @@ def test_duga_poruka():
     close_chrome(driver)
 
 
+def test_navigacija_nazad_i_napred():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(3)
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_DOWN)
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_DOWN)
+
+
+    time.sleep(2)
+
+    driver.find_element(By.CSS_SELECTOR, '[data-title="Testiranje softvera (QA)"]').click()
+    time.sleep(2)
+
+    driver.find_element(By.XPATH, '/html/body/div[2]/main/div/section[1]/div[1]/div[2]/section/div[2]/div[1]/div/div[3]/p[2]/a').click()
+    time.sleep(3)
+
+    qa_url = driver.current_url
+
+    assert "Testiranje softvera\n(QA) kurs" in driver.find_element(By.ID, "qa-main-heading").text
+
+    driver.back()
+    time.sleep(3)
+
+    driver.forward()
+    time.sleep(3)
+
+    assert driver.current_url == qa_url
+    assert "Testiranje softvera\n(QA) kurs" in driver.find_element(By.ID, "qa-main-heading").text
+
+    close_chrome(driver)
+
+def test_dugme_prijavi_se():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(3)
+
+    driver.find_element(By.LINK_TEXT, "Prijavi se").click()
+    time.sleep(2)
+
+    assert "#prijava" in driver.current_url
+
+    close_chrome(driver)
+
+
+def test_video_iskustvo_QA():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(4)
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.END)
+    time.sleep(3)
+
+    driver.find_element(By.CSS_SELECTOR, 'img[alt="Testiranje softvera"]').click()
+    time.sleep(7)
+
+    assert "swiper-slide-active" in driver.find_element(By.CSS_SELECTOR, '.swiper-slide[data-swiper-slide-index="1"]').get_attribute("class")
+
+    close_chrome(driver)
+
+
+def test_video_zaposljavanje():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(4)
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_DOWN)
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_DOWN)
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_DOWN)
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.PAGE_DOWN)
+
+    time.sleep(3)
+
+    driver.find_element(By.CSS_SELECTOR, 'img[alt="Zapošljavanje"]').click()
+    time.sleep(5)
+
+    assert "swiper-slide-active" in driver.find_element(By.CSS_SELECTOR, '.swiper-fade .swiper-slide[data-swiper-slide-index="3"]').get_attribute("class")
+
+    close_chrome(driver)
+
+
+
+def test_logo_vraca_na_pocetnu():
+    driver = load_ITOIP("https://itoip.rs/kursevi")
+    time.sleep(3)
+
+    driver.find_element(By.CSS_SELECTOR, 'header a[href="/"]').click()
+    time.sleep(3)
+
+    assert driver.current_url == "https://itoip.rs/"
+
+    close_chrome(driver)
+
+
+
+def test_navigacija_na_online_kurseve():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(3)
+
+    driver.find_element(By.CSS_SELECTOR, 'a[href="/kursevi#online"]').click()
+    time.sleep(3)
+
+    assert "#online" in driver.current_url
+    assert driver.find_element(By.ID, "online").is_displayed()
+
+    close_chrome(driver)
+
+
+def test_otvaranje_profesora():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(3)
+
+    driver.find_element(By.CSS_SELECTOR, 'a[href="/profesori"]').click()
+    time.sleep(3)
+
+    assert "/profesori" in driver.current_url
+    assert driver.find_element(By.TAG_NAME, "h1").is_displayed()
+
+    close_chrome(driver)
 
 
 

@@ -91,6 +91,59 @@ def test_neispravna_prijava():
 
 
 
+def test_svi_kursevi():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(3)
+
+    driver.get("https://itoip.rs/kursevi")
+    time.sleep(3)
+
+    assert "Kursevi" in driver.find_element(By.TAG_NAME, "h1").text
+    assert "Tradicionalni" in driver.find_element(By.TAG_NAME, "body").text
+    assert "Online" in driver.find_element(By.TAG_NAME, "body").text
+    time.sleep(2)
+    close_chrome(driver)
+
+
+
+def test_neispravan_telefon_bug():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(2)
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.END)
+    time.sleep(2)
+
+    driver.find_element(By.ID, "fullname").send_keys("Jana")
+    driver.find_element(By.ID, "phone").send_keys("abc123")
+    driver.find_element(By.ID, "email").send_keys("jana@gmail.com")
+    driver.find_element(By.ID, "message").send_keys("Test poruka")
+
+    driver.find_element(By.CSS_SELECTOR, 'button[type="submit"]').click()
+
+    time.sleep(4)
+    driver.save_screenshot('bug_broj_telefona.png')
+    time.sleep(2)
+
+    assert driver.find_element(By.ID, "itoip_form_error").text
+
+    close_chrome(driver)
+
+
+def test_duga_poruka():
+    driver = load_ITOIP("https://itoip.rs/")
+    time.sleep(2)
+
+    poruka = "Test poruka " * 1000
+    driver.find_element(By.ID, "message").send_keys(poruka)
+
+    assert driver.find_element(By.ID, "message").get_attribute("value") == poruka
+
+
+    close_chrome(driver)
+
+
+
+
 
 def close_chrome(driver):
     driver.minimize_window()

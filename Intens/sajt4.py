@@ -58,7 +58,7 @@ def test_pogresan_email():
     email = driver.find_element(By.ID, 'email')
 
     assert driver.execute_script("return arguments[0].validationMessage", email) == "Please include an '@' in the email address. 'Jana.gmail.com' is missing an ""'@'."
-    driver.close()
+    close_chrome(driver)
 
 
 
@@ -71,7 +71,7 @@ def test_povratak_na_pocetnu():
 
     assert driver.current_url.rstrip('/') == 'https://intens-tech.com'
 
-    driver.close()
+    close_chrome(driver)
 
 
 
@@ -137,7 +137,89 @@ def test_reset_forme_posle_refresha():
     assert driver.find_element(By.ID, "name").get_attribute("value") == ""
     assert driver.find_element(By.ID, "email").get_attribute("value") == ""
     assert driver.find_element(By.ID, "message").get_attribute("value") == ""
+    close_chrome(driver)
 
+
+
+def test_pocetak_preko_loga():
+    driver = load_Intens("https://intens-tech.com/projects")
+    time.sleep(2)
+
+    driver.find_element(By.CSS_SELECTOR, 'a[href="/"]').click()
+    time.sleep(2)
+
+    assert driver.current_url.rstrip("/") == "https://intens-tech.com"
+    close_chrome(driver)
+
+
+def test_browser_forward():
+    driver = load_Intens("https://intens-tech.com/")
+    time.sleep(2)
+
+    driver.find_element(By.LINK_TEXT, "Projects").click()
+    time.sleep(2)
+    url_projects = driver.current_url
+
+    driver.back()
+    time.sleep(2)
+    driver.forward()
+    time.sleep(2)
+
+    assert driver.current_url == url_projects
+    close_chrome(driver)
+
+
+def test_scroll():
+    driver = load_Intens("https://intens-tech.com/")
+    time.sleep(2)
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.END)
+    time.sleep(1)
+
+    assert driver.find_element(By.TAG_NAME, "footer").is_displayed()
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.HOME)
+    time.sleep(1)
+
+    assert driver.find_element(By.TAG_NAME, "h1").is_displayed()
+    close_chrome(driver)
+
+
+def test_instagram_link():
+    driver = load_Intens("https://intens-tech.com/")
+    time.sleep(2)
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.END)
+    time.sleep(1)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="instagram-icon"]').click()
+    time.sleep(2)
+    driver.switch_to.window(driver.window_handles[-1])
+    assert 'instagram' in driver.current_url.lower()
+    close_chrome(driver)
+
+
+def test_services_QA():
+    driver = load_Intens("https://intens-tech.com/")
+    time.sleep(2)
+    driver.find_element(By.LINK_TEXT, 'Services').click()
+    time.sleep(2)
+    driver.find_element(By.LINK_TEXT, 'Quality Assurance').click()
+    time.sleep(2)
+
+    assert 'QA Automation and Manual Testing' in driver.find_element(By.CSS_SELECTOR, '.whitespace-pre-wrap.text-center').text
+    close_chrome(driver)
+
+
+def test_services_managed():
+    driver = load_Intens("https://intens-tech.com/")
+    time.sleep(2)
+    driver.find_element(By.LINK_TEXT, 'Services').click()
+    time.sleep(2)
+
+
+    driver.find_element(By.LINK_TEXT, 'Managed Services').click()
+    time.sleep(2)
+
+    assert 'Monitoring and System Administration, First and Second Level Support' in driver.find_element(By.CSS_SELECTOR, '.whitespace-pre-wrap.text-center').text
     close_chrome(driver)
 
 
